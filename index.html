@@ -7,13 +7,22 @@
 <meta name="description" content="Labirin tampak atas: kemudikan kendaraan lewat lorong semak sampai ke bianglala.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a6f3a'/%3E%3Ccircle cx='32' cy='30' r='17' fill='none' stroke='%23ffd166' stroke-width='4'/%3E%3Cpath d='M32 13v34M15 30h34M20 18l24 24M44 18L20 42' stroke='%23ffd166' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="loading">🌿 Menyiapkan labirin…</div>
 
 <button id="btnPanel" class="hide" title="Menu (G)" aria-label="Menu">🎛️</button>
+<div id="topbar">
+  <a class="chip" href="https://yusufkalpika.github.io/" title="Kembali ke daftar game">🏠</a>
+  <button id="btnHint" class="chip" title="Petunjuk (T)"><span class="e">💡</span></button>
+  <button id="btnOv" class="chip" title="Lihat semua (O)"><span class="e">👁</span></button>
+  <button id="btnNew" class="chip" title="Labirin baru (N)"><span class="e">🔄</span></button>
+  <button id="btnSiren" class="chip" title="Sirine (L)"><span class="e">🚨</span></button>
+  <button id="btnHorn" class="chip" title="Klakson (H)"><span class="e">📯</span></button>
+  <button id="btnMute" class="chip" title="Suara (M)"><span class="e">🔊</span></button>
+</div>
 <div id="mapbox"><canvas id="mini" width="180" height="180"></canvas><div class="mlab">🗺️ Peta</div></div>
 <aside id="side">
   <header class="phead">
@@ -23,13 +32,6 @@
   <div class="panes">
     <section><h2><i>🚗</i> Kendaraan</h2><div class="modes" id="vlist"></div></section>
     <section><h2><i>🎨</i> Warna cat</h2><div id="vpaint"></div></section>
-    <section><h2><i>🔔</i> Suara &amp; sirine</h2>
-      <div class="pgrid">
-        <button id="btnSiren" class="pb"><span class="e">🚨</span><span class="t">Sirine</span></button>
-        <button id="btnHorn" class="pb"><span class="e">📯</span><span class="t">Klakson</span></button>
-        <button id="btnMute" class="pb"><span class="e">🔊</span><span class="t">Suara</span></button>
-      </div>
-    </section>
     <section id="featsSec"><h2><i>✨</i> <span id="featsT" style="margin:0;color:inherit;font-weight:700;font-size:inherit">Fitur kendaraan</span></h2><div id="feats" class="pgrid"></div></section>
     <section><h2><i>🌤️</i> Suasana</h2>
       <div class="tods">
@@ -40,14 +42,7 @@
       </div>
     </section>
     <section><h2><i>🧩</i> Level</h2><div id="lvls"></div></section>
-    <section><h2><i>🧭</i> Bantuan</h2>
-      <div class="pgrid">
-        <button id="btnHint" class="pb"><span class="e">💡</span><span class="t">Petunjuk</span></button>
-        <button id="btnOv" class="pb"><span class="e">👁</span><span class="t">Lihat semua</span></button>
-        <button id="btnNew" class="pb"><span class="e">🔄</span><span class="t">Labirin baru</span></button>
-        <a class="pb" href="https://yusufkalpika.github.io/"><span class="e">🏠</span><span class="t">Beranda</span></a>
-      </div>
-    </section>
+
   </div>
 </aside>
 <div id="hud"><b id="lvl"></b><span id="time">⏱ 0:00.0</span><em id="stars">⭐ 0/5</em></div>
@@ -69,6 +64,6 @@
     <div class="wbtn"><button id="btnNext" class="hero"></button><button id="btnAgain">Ulangi labirin ini</button><button id="btnPick2">Ganti kendaraan</button></div>
   </div>
 </div>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

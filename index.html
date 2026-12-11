@@ -7,34 +7,47 @@
 <meta name="description" content="Labirin tampak atas: kemudikan kendaraan lewat lorong semak sampai ke bianglala.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a6f3a'/%3E%3Ccircle cx='32' cy='30' r='17' fill='none' stroke='%23ffd166' stroke-width='4'/%3E%3Cpath d='M32 13v34M15 30h34M20 18l24 24M44 18L20 42' stroke='%23ffd166' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="loading">🌿 Menyiapkan labirin…</div>
 
-<button id="btnPanel" class="on" title="Menu (G)" aria-label="Menu">🎛️</button>
+<button id="btnPanel" class="hide" title="Menu (G)" aria-label="Menu">🎛️</button>
+<div id="mapbox"><canvas id="mini" width="180" height="180"></canvas><div class="mlab">🗺️ Peta</div></div>
 <aside id="side">
-  <div class="pcard"><canvas id="mini" width="180" height="180"></canvas><div class="mlab">🗺️ Peta</div></div>
-  <div class="pgrid">
-    <button id="btnVeh" class="pb"><span class="e" id="vehLabel">🚗</span><span class="t">Kendaraan</span></button>
-    <button id="btnSiren" class="pb"><span class="e">🚨</span><span class="t">Sirine</span></button>
-    <button id="btnHorn" class="pb"><span class="e">📯</span><span class="t">Klakson</span></button>
-    <button id="btnHint" class="pb"><span class="e">💡</span><span class="t">Petunjuk</span></button>
-    <button id="btnOv" class="pb"><span class="e">👁</span><span class="t">Lihat semua</span></button>
-    <button id="btnNew" class="pb"><span class="e">🔄</span><span class="t">Labirin baru</span></button>
-    <button id="btnMute" class="pb"><span class="e">🔊</span><span class="t">Suara</span></button>
-    <a class="pb" href="https://yusufkalpika.github.io/"><span class="e">🏠</span><span class="t">Beranda</span></a>
+  <header class="phead">
+    <h1><span class="logo">🌿</span> Labirin <small id="vehName"></small></h1>
+    <button id="closePanel" class="x" title="Tutup" aria-label="Tutup">✕</button>
+  </header>
+  <div class="panes">
+    <section><h2><i>🚗</i> Kendaraan</h2>
+      <div class="pgrid">
+        <button id="btnVeh" class="pb"><span class="e" id="vehLabel">🚗</span><span class="t">Ganti kendaraan</span></button>
+        <button id="btnSiren" class="pb"><span class="e">🚨</span><span class="t">Sirine</span></button>
+        <button id="btnHorn" class="pb"><span class="e">📯</span><span class="t">Klakson</span></button>
+        <button id="btnMute" class="pb"><span class="e">🔊</span><span class="t">Suara</span></button>
+      </div>
+    </section>
+    <section id="featsSec"><h2><i>✨</i> <span id="featsT" style="margin:0;color:inherit;font-weight:700;font-size:inherit">Fitur kendaraan</span></h2><div id="feats" class="pgrid"></div></section>
+    <section><h2><i>🌤️</i> Suasana</h2>
+      <div class="tods">
+        <button data-tod="pagi" class="pb" title="Pagi (1)"><span class="e">🌅</span><span class="t">Pagi</span></button>
+        <button data-tod="siang" class="pb on" title="Siang (2)"><span class="e">☀️</span><span class="t">Siang</span></button>
+        <button data-tod="sore" class="pb" title="Sore (3)"><span class="e">🌇</span><span class="t">Sore</span></button>
+        <button data-tod="malam" class="pb" title="Malam (4)"><span class="e">🌙</span><span class="t">Malam</span></button>
+      </div>
+    </section>
+    <section><h2><i>🧩</i> Level</h2><div id="lvls"></div></section>
+    <section><h2><i>🧭</i> Bantuan</h2>
+      <div class="pgrid">
+        <button id="btnHint" class="pb"><span class="e">💡</span><span class="t">Petunjuk</span></button>
+        <button id="btnOv" class="pb"><span class="e">👁</span><span class="t">Lihat semua</span></button>
+        <button id="btnNew" class="pb"><span class="e">🔄</span><span class="t">Labirin baru</span></button>
+        <a class="pb" href="https://yusufkalpika.github.io/"><span class="e">🏠</span><span class="t">Beranda</span></a>
+      </div>
+    </section>
   </div>
-  <div class="ptl">🕒 Waktu</div>
-  <div class="tods">
-    <button data-tod="pagi" class="pb" title="Pagi (1)"><span class="e">🌅</span><span class="t">Pagi</span></button>
-    <button data-tod="siang" class="pb on" title="Siang (2)"><span class="e">☀️</span><span class="t">Siang</span></button>
-    <button data-tod="sore" class="pb" title="Sore (3)"><span class="e">🌇</span><span class="t">Sore</span></button>
-    <button data-tod="malam" class="pb" title="Malam (4)"><span class="e">🌙</span><span class="t">Malam</span></button>
-  </div>
-  <div class="ptl">🧩 Level</div><div id="lvls"></div>
-  <div class="ptl" id="featsT">✨ Fitur kendaraan</div><div id="feats" class="pgrid"></div>
 </aside>
 <div id="hud"><b id="lvl"></b><span id="time">⏱ 0:00.0</span><em id="stars">⭐ 0/5</em></div>
 <div id="goalArrow"><div class="ga"><i>▲</i></div><span>🎡</span></div>
@@ -62,6 +75,6 @@
     <div class="wbtn"><button id="btnNext" class="hero"></button><button id="btnAgain">Ulangi labirin ini</button><button id="btnPick2">Ganti kendaraan</button></div>
   </div>
 </div>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

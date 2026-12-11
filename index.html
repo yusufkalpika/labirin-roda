@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Labirin Roda — Antar ke Bianglala</title>
+<meta name="description" content="Labirin tampak atas: kemudikan kendaraan lewat lorong semak sampai ke bianglala.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a6f3a'/%3E%3Ccircle cx='32' cy='30' r='17' fill='none' stroke='%23ffd166' stroke-width='4'/%3E%3Cpath d='M32 13v34M15 30h34M20 18l24 24M44 18L20 42' stroke='%23ffd166' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="loading">🌿 Menyiapkan labirin…</div>
+
+<div id="lbar">
+  <a class="chip" href="https://yusufkalpika.github.io/" title="Kembali ke daftar game">🏠</a>
+  <button id="btnVeh" class="chip" title="Ganti kendaraan (V)"><span id="vehLabel">🚗</span></button>
+  <canvas id="mini" width="160" height="160"></canvas>
+</div>
+<div id="hud"><b id="lvl"></b><span id="time">⏱ 0:00.0</span></div>
+<div id="topbar">
+  <button id="btnHint" class="chip" title="Petunjuk jalan (T)">💡</button>
+  <button id="btnOv" class="chip" title="Lihat seluruh labirin (O)">👁</button>
+  <button id="btnNew" class="chip" title="Labirin baru (N)">🔄</button>
+  <button id="btnMute" class="chip" title="Suara (M)">🔊</button>
+</div>
+<div id="toast"></div>
+
+<div id="touchUI">
+  <div class="tl"><button id="tHorn">📯</button></div>
+  <div class="tr"><div id="joy" aria-label="Joystick"><div id="joyBase"><i class="jm up">▲</i><i class="jm dn">▼</i><i class="jm lf">◀</i><i class="jm rt">▶</i><div id="joyKnob"></div></div></div></div>
+</div>
+<div id="keys">WASD / panah: kemudi · H klakson · T petunjuk · O lihat semua · V kendaraan</div>
+
+<div id="picker">
+  <div class="pbox">
+    <header><b>🚗 Pilih kendaraan</b><button id="btnClosePick" class="x">✕</button></header>
+    <div id="vlist"></div>
+    <div class="ptitle">🎨 Warna cat</div><div id="vpaint"></div>
+  </div>
+</div>
+<div id="win">
+  <div class="wbox">
+    <div class="big">🎡🎉</div>
+    <h2>Sampai di bianglala!</h2>
+    <p id="winSub"></p>
+    <div id="winTime"></div><div id="winBest"></div>
+    <div class="wbtn"><button id="btnNext" class="hero"></button><button id="btnAgain">Ulangi labirin ini</button><button id="btnPick2">Ganti kendaraan</button></div>
+  </div>
+</div>
+<script src="app.js?v=1"></script>
+</body>
+</html>

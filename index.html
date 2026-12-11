@@ -7,7 +7,7 @@
 <meta name="description" content="Labirin tampak atas: kemudikan kendaraan lewat lorong semak sampai ke bianglala.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a6f3a'/%3E%3Ccircle cx='32' cy='30' r='17' fill='none' stroke='%23ffd166' stroke-width='4'/%3E%3Cpath d='M32 13v34M15 30h34M20 18l24 24M44 18L20 42' stroke='%23ffd166' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -21,9 +21,10 @@
     <button id="closePanel" class="x" title="Tutup" aria-label="Tutup">✕</button>
   </header>
   <div class="panes">
-    <section><h2><i>🚗</i> Kendaraan</h2>
+    <section><h2><i>🚗</i> Kendaraan</h2><div class="modes" id="vlist"></div></section>
+    <section><h2><i>🎨</i> Warna cat</h2><div id="vpaint"></div></section>
+    <section><h2><i>🔔</i> Suara &amp; sirine</h2>
       <div class="pgrid">
-        <button id="btnVeh" class="pb"><span class="e" id="vehLabel">🚗</span><span class="t">Ganti kendaraan</span></button>
         <button id="btnSiren" class="pb"><span class="e">🚨</span><span class="t">Sirine</span></button>
         <button id="btnHorn" class="pb"><span class="e">📯</span><span class="t">Klakson</span></button>
         <button id="btnMute" class="pb"><span class="e">🔊</span><span class="t">Suara</span></button>
@@ -59,13 +60,6 @@
 </div>
 <div id="keys">WASD / panah: kemudi · H klakson · L sirine · T petunjuk · O lihat semua · 1-4 waktu · G menu</div>
 
-<div id="picker">
-  <div class="pbox">
-    <header><b>🚗 Pilih kendaraan</b><button id="btnClosePick" class="x">✕</button></header>
-    <div id="vlist"></div>
-    <div class="ptitle">🎨 Warna cat</div><div id="vpaint"></div>
-  </div>
-</div>
 <div id="win">
   <div class="wbox">
     <div class="big">🎡🎉</div>
@@ -75,6 +69,6 @@
     <div class="wbtn"><button id="btnNext" class="hero"></button><button id="btnAgain">Ulangi labirin ini</button><button id="btnPick2">Ganti kendaraan</button></div>
   </div>
 </div>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

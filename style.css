@@ -90,3 +90,6 @@ button:hover{background:rgba(255,255,255,.18)}button:active{transform:scale(.95)
 @media (max-width:520px){.gearBtn{width:34px;height:34px;margin:-17px 0 0 -17px;font-size:15px}}
 
 a.chip,#btnHome{touch-action:manipulation;-webkit-tap-highlight-color:transparent;pointer-events:auto}/*home*/
+
+@media (orientation:landscape) and (max-height:500px){#mapbox{width:108px;height:108px;top:56px;right:8px}}
+@media (orientation:landscape) and (max-height:430px){#joy{width:150px;height:150px}#joyBase{width:124px;height:124px}#joyKnob{width:52px;height:52px;margin:-26px 0 0 -26px}.gearBtn{width:32px;height:32px;margin:-16px 0 0 -16px;font-size:14px}}

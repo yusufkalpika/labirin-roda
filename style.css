@@ -110,3 +110,19 @@ a.chip,#btnHome{touch-action:manipulation;-webkit-tap-highlight-color:transparen
 #musicNote a{color:var(--accent)}
 #musicToast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;padding:10px 18px;border-radius:999px;background:rgba(20,26,52,.92);color:#fff;font:600 15px Nunito,system-ui,sans-serif;border:1px solid rgba(255,255,255,.25);pointer-events:none}
 #musicToast[hidden]{display:none}
+
+/* ===== Tampilan HP (15 Des): panel, peta & tombol diperkecil ===== */
+@media (orientation:landscape) and (max-height:500px){
+  body>:where(*:not(canvas):not(#c):not(#loading):not(#touchUI):not(script):not(style)){zoom:.62}
+  #touchUI .tl{zoom:.62}
+  #joy{width:124px!important;height:124px!important}
+  #joyBase{width:104px!important;height:104px!important}
+  #joyKnob{width:42px!important;height:42px!important;margin:-21px 0 0 -21px!important}
+  #touchUI .gearBtn{width:30px!important;height:30px!important;margin:-15px 0 0 -15px!important;font-size:13px!important}
+  #touchUI{padding-bottom:max(8px,env(safe-area-inset-bottom))!important}
+}
+@media (orientation:portrait) and (max-width:520px){
+  body>:where(*:not(canvas):not(#c):not(#loading):not(#touchUI):not(script):not(style)){zoom:.8}
+  body>#topbar{zoom:.72}
+  #touchUI .tl{zoom:.8}
+}

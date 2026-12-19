@@ -16,7 +16,7 @@
 
 <button id="btnPanel" class="hide" title="Menu (G)" aria-label="Menu">🎛️</button>
 <div id="topbar">
-  <a class="chip" href="https://yusufkalpika.github.io/" title="Kembali ke daftar game">🏠</a>
+  <a class="chip" href="/" title="Kembali ke daftar game">🏠</a>
   <button id="btnHint" class="chip" title="Petunjuk (T)"><span class="e">💡</span></button>
   <button id="btnOv" class="chip" title="Lihat semua (O)"><span class="e">👁</span></button>
   <button id="btnNew" class="chip" title="Labirin baru (N)"><span class="e">🔄</span></button>
@@ -73,7 +73,8 @@
     <div class="wbtn"><button id="btnNext" class="hero"></button><button id="btnAgain">Ulangi labirin ini</button><button id="btnPick2">Ganti kendaraan</button></div>
   </div>
 </div>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 <script src="music.js?v=1"></script>
+<script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
 </body>
 </html>

@@ -8,7 +8,7 @@
 <meta name="description" content="Labirin tampak atas: kemudikan kendaraan lewat lorong semak sampai ke bianglala.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a6f3a'/%3E%3Ccircle cx='32' cy='30' r='17' fill='none' stroke='%23ffd166' stroke-width='4'/%3E%3Cpath d='M32 13v34M15 30h34M20 18l24 24M44 18L20 42' stroke='%23ffd166' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;window.requestAnimationFrame=function(){return 0};try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip,#btnHome'))go(e)},{capture:true,passive:false})})();</script>
 </head>
 <body>
@@ -18,6 +18,7 @@
 <button id="btnPanel" class="hide" title="Menu (G)" aria-label="Menu">🎛️</button>
 <div id="topbar">
   <a class="chip" href="/" title="Kembali ke daftar game">🏠</a>
+  <button id="btnGarage" class="chip" title="Garasi dan koin" aria-label="Garasi dan koin" style="display:none"><span>🪙 <b id="coinN">0</b></span></button>
   <button id="btnHint" class="chip" title="Petunjuk (T)"><span class="e">💡</span></button>
   <button id="btnOv" class="chip" title="Lihat semua (O)"><span class="e">👁</span></button>
   <button id="btnNew" class="chip" title="Labirin baru (N)"><span class="e">🔄</span></button>
@@ -74,7 +75,9 @@
     <div class="wbtn"><button id="btnNext" class="hero"></button><button id="btnAgain">Ulangi labirin ini</button><button id="btnPick2">Ganti kendaraan</button></div>
   </div>
 </div>
-<script src="app.js?v=9"></script>
+<script src="/core/config.js"></script>
+<script src="/core/tumbuhtahu-core.js?v=1.2.0"></script>
+<script src="app.js?v=10"></script>
 <script src="music.js?v=1"></script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
 </body>

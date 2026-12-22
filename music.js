@@ -6,7 +6,7 @@
   var p=null,ready=false,pending=false,lock=false,muted=false;
   var toast=document.createElement("div");
   toast.id="musicToast";toast.hidden=true;toast.textContent="\u{1F50A} Ketuk layar untuk bunyikan musik";document.body.appendChild(toast);
-  var link='<a href="https://www.youtube.com/watch?v='+VID+'" target="_blank" rel="noopener">Buka di YouTube</a>';
+  var link='';
   if(location.protocol==="file:"){note.innerHTML="Musik YouTube tidak bisa diputar dari file lokal. Buka lewat GitHub Pages. "+link;box.hidden=true;return}
   var prev=window.onYouTubeIframeAPIReady;
   window.onYouTubeIframeAPIReady=function(){

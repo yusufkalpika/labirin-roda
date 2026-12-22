@@ -1,4 +1,4 @@
-/* Musik latar: lagu yang sama dengan Jelajah Roda & Bianglala 3D (YouTube) */
+/* Musik latar: jingle TumbuhTahu (/core/musik.js) */
 (function(){
   var VID="N3jCIKXM1Fs",$=function(i){return document.getElementById(i)};
   var btn=$("btnMusic"),note=$("musicNote"),state=$("musicState"),vol=$("vol"),box=$("musicBox");
@@ -7,7 +7,7 @@
   var toast=document.createElement("div");
   toast.id="musicToast";toast.hidden=true;toast.textContent="\u{1F50A} Ketuk layar untuk bunyikan musik";document.body.appendChild(toast);
   var link='';
-  if(location.protocol==="file:"){note.innerHTML="Musik YouTube tidak bisa diputar dari file lokal. Buka lewat GitHub Pages. "+link;box.hidden=true;return}
+  if(location.protocol==="file:"){note.innerHTML="Musik tidak bisa diputar dari file lokal. Buka lewat GitHub Pages. "+link;box.hidden=true;return}
   var prev=window.onYouTubeIframeAPIReady;
   window.onYouTubeIframeAPIReady=function(){
     if(typeof prev==="function")try{prev()}catch(e){}
@@ -20,8 +20,8 @@
       }});
   };
   var s=document.createElement("script");
-  s.src="https://www.youtube.com/iframe_api";
-  s.onerror=function(){note.innerHTML="Gagal memuat pemutar YouTube (cek koneksi). "+link;box.hidden=true};
+  s.src="/core/musik.js?v=1";
+  s.onerror=function(){note.innerHTML="Gagal memuat pemutar musik. "+link;box.hidden=true};
   document.head.appendChild(s);
   function start(){if(!muted)p.unMute();p.setVolume(+vol.value);p.playVideo();pending=false;toast.hidden=true;lock=true;setTimeout(function(){lock=false},400)}
   function onGesture(){

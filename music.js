@@ -20,7 +20,7 @@
       }});
   };
   var s=document.createElement("script");
-  s.src="/core/musik.js?v=1";
+  s.src="/core/musik.js?v=2";
   s.onerror=function(){note.innerHTML="Gagal memuat pemutar musik. "+link;box.hidden=true};
   document.head.appendChild(s);
   function start(){if(!muted)p.unMute();p.setVolume(+vol.value);p.playVideo();pending=false;toast.hidden=true;lock=true;setTimeout(function(){lock=false},400)}

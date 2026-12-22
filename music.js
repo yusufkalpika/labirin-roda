@@ -16,11 +16,11 @@
       events:{
         onReady:function(){ready=true;btn.disabled=false;p.mute();p.setVolume(+vol.value);p.playVideo();pending=true;toast.hidden=false},
         onStateChange:function(e){var on=e.data===1;btn.textContent=on?"⏸️ Jeda musik":"\u{1F3B5} Putar musik";state.textContent=on?"\u{1F3B6} memutar":e.data===2?"jeda":""},
-        onError:function(){note.innerHTML="Video tidak bisa diputar di sini. "+link}
+        onError:function(){note.innerHTML="Musik belum bisa dimuat. Cek koneksi internet. "+link}
       }});
   };
   var s=document.createElement("script");
-  s.src="/core/musik.js?v=3";
+  s.src="/core/musik.js?v=4";
   s.onerror=function(){note.innerHTML="Gagal memuat pemutar musik. "+link;box.hidden=true};
   document.head.appendChild(s);
   function start(){if(!muted)p.unMute();p.setVolume(+vol.value);p.playVideo();pending=false;toast.hidden=true;lock=true;setTimeout(function(){lock=false},400)}
